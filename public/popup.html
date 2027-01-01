@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Drive Preview Exporter</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <img src="icons/icon32.png" alt="" width="20" height="20" />
+      <h1>Drive Preview Exporter</h1>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="current" aria-selected="true">Pestaña actual</button>
+      <button type="button" role="tab" data-tab="list" aria-selected="false">Lista de URLs</button>
+    </nav>
+
+    <section id="panel-current" class="panel">
+      <p id="current-status" class="hint">Detectando documento…</p>
+      <label class="field">
+        <span>Nombre del archivo</span>
+        <input id="filename" type="text" placeholder="documento" spellcheck="false" />
+      </label>
+    </section>
+
+    <section id="panel-list" class="panel" hidden>
+      <label class="field">
+        <span>URLs de Google Drive (una por línea)</span>
+        <textarea
+          id="url-list"
+          rows="6"
+          spellcheck="false"
+          placeholder="https://drive.google.com/file/d/…/view&#10;https://drive.google.com/open?id=…"
+        ></textarea>
+      </label>
+      <p id="list-summary" class="hint"></p>
+      <p class="hint">Se abrirá una ventana y cada documento se exportará con su propio nombre. No la minimices mientras trabaja.</p>
+    </section>
+
+    <fieldset class="options">
+      <legend>Formato</legend>
+      <div class="segmented">
+        <label><input type="radio" name="format" value="pdf" checked /> PDF</label>
+        <label><input type="radio" name="format" value="zip" /> ZIP (PNG)</label>
+        <label><input type="radio" name="format" value="png" /> PNG</label>
+      </div>
+
+      <label class="field">
+        <span>Calidad</span>
+        <select id="quality">
+          <option value="high">Alta (1600 px de ancho)</option>
+          <option value="max">Máxima (hasta 3200 px)</option>
+          <option value="screen">Como se ve en pantalla</option>
+        </select>
+      </label>
+
+      <div id="pdf-options" class="grid">
+        <label class="field">
+          <span>Tamaño de página</span>
+          <select id="page-size">
+            <option value="fit">Igual a la imagen</option>
+            <option value="a4">A4</option>
+            <option value="a3">A3</option>
+            <option value="a5">A5</option>
+            <option value="letter">Carta</option>
+            <option value="legal">Oficio (Legal)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Orientación</span>
+          <select id="orientation">
+            <option value="auto">Automática</option>
+            <option value="portrait">Vertical</option>
+            <option value="landscape">Horizontal</option>
+          </select>
+        </label>
+        <label class="check">
+          <input id="compress" type="checkbox" checked />
+          Comprimir imágenes (PDF más liviano)
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Carpeta dentro de Descargas</span>
+        <input id="folder" type="text" placeholder="(raíz de Descargas)" spellcheck="false" />
+      </label>
+    </fieldset>
+
+    <button id="export" type="button" class="primary">Exportar</button>
+    <p id="error" class="error" hidden></p>
+
+    <section id="job" hidden>
+      <div class="job-header">
+        <strong id="job-title">Exportación</strong>
+        <div>
+          <button id="cancel" type="button" class="link">Cancelar</button>
+          <button id="clear" type="button" class="link">Limpiar</button>
+        </div>
+      </div>
+      <p id="job-progress" class="hint"></p>
+      <ol id="job-items"></ol>
+    </section>
+
+    <footer class="hint">
+      Úsala solo con documentos propios o para los que tengas autorización. El PDF contiene imágenes, no texto
+      seleccionable.
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
