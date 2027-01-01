@@ -17,3 +17,7 @@ El desarrollador no recibe tus enlaces, documentos ni archivos. La extensión no
 El acceso a drive.google.com y docs.google.com permite abrir vistas previas y leer sus páginas. La extensión usa scripting para ejecutar el lector del visor, downloads para guardar y supervisar los archivos y storage para recordar las preferencias y el progreso.
 
 Para consultas, usa el [contacto del desarrollador](https://cristhianbuiza.com/) sin incluir enlaces privados ni documentos.
+
+## Uso limitado
+
+Drive Preview Exporter cumple la [Política de Datos de Usuario de Chrome Web Store](https://developer.chrome.com/docs/webstore/program-policies/user-data), incluidos los requisitos de uso limitado. Solo utiliza el contenido del visor y los enlaces seleccionados para realizar y gestionar la exportación solicitada. No los utiliza para publicidad, perfiles de crédito ni fines ajenos a esa función.
