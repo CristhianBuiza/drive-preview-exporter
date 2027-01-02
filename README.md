@@ -2,6 +2,8 @@
 
 Extensión para Chrome que convierte las páginas de una vista previa de Google Drive en un PDF de imágenes, un ZIP con los PNG o imágenes PNG individuales. Puedes exportar el documento abierto o procesar varios enlaces en orden.
 
+**[Instalar desde Chrome Web Store](https://chromewebstore.google.com/detail/drive-preview-exporter/iaonhnpofjhckholghkdpgnphbaahfkl)**
+
 ## Instalación local
 
 1. Descarga y descomprime el ZIP de [la última versión](https://github.com/CristhianBuiza/drive-preview-exporter/releases/latest).
